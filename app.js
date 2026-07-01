@@ -18,6 +18,22 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Register routes
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/admin', require('./routes/adminRoutes'));
+app.use('/api/mahasiswa', require('./routes/mahasiswaRoutes'));
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({
+    status: 'error',
+    message: 'Terjadi kesalahan internal pada server.',
+    error: process.env.NODE_ENV === 'development' ? err.message : undefined
+  });
+});
+
+
 // Start server and authenticate database
 async function startServer() {
   try {
